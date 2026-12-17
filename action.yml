@@ -1,0 +1,56 @@
+name: UserB crash-test
+description: Crash-test a deployed web app on 12 screens, tap every button, check what attackers can see, and get a fix prompt for each problem.
+author: UserB
+branding:
+  icon: target
+  color: yellow
+inputs:
+  url:
+    description: Public URL to test (e.g. the Vercel preview URL).
+    required: true
+  fail-on:
+    description: "Fail the step on: high (default), medium, none."
+    required: false
+    default: high
+  vercel-bypass:
+    description: Protection Bypass for Automation secret, for protected Vercel previews. Sent only to your app.
+    required: false
+    default: ""
+  version:
+    description: Version of @userb/crash-test to run.
+    required: false
+    default: "0"
+outputs:
+  report:
+    description: Path to the Markdown report.
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Install crash-test and Chromium
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/crash-test" && cd "$RUNNER_TEMP/crash-test"
+        npm init -y > /dev/null
+        npm install --no-audit --no-fund "@userb/crash-test@${{ inputs.version }}"
+        npx playwright install --with-deps chromium
+    - name: Crash test
+      id: run
+      shell: bash
+      env:
+        CRASH_TEST_URL: ${{ inputs.url }}
+        CRASH_TEST_FAIL_ON: ${{ inputs.fail-on }}
+        VERCEL_AUTOMATION_BYPASS_SECRET: ${{ inputs.vercel-bypass }}
+      run: |
+        cd "$RUNNER_TEMP/crash-test"
+        report="$RUNNER_TEMP/crash-test/report.md"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        set +e
+        npx crash-test "$CRASH_TEST_URL" --md "$report" --json "$RUNNER_TEMP/crash-test/crash-test.json" --fail-on "$CRASH_TEST_FAIL_ON"
+        code=$?
+        set -e
+        [ -f "$report" ] && cat "$report" >> "$GITHUB_STEP_SUMMARY"
+        exit $code

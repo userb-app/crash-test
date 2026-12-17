@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tgz
+report.md
+crash-test.json
+screenshots/
