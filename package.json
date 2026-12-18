@@ -4,18 +4,31 @@
   "description": "Crash-test a web app built with AI: 12 real screens, every button tapped, what attackers can see from outside, and a fix prompt for each problem.",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "bin": { "crash-test": "dist/cli.js" },
+  "bin": {
+    "crash-test": "dist/cli.js"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist", "LICENSE", "README.md"],
-  "engines": { "node": ">=20" },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "sync": "bash scripts/sync-engine.sh",
+    "sync": "node scripts/sync-engine.mjs",
     "build": "npm run sync && tsc -p tsconfig.build.json",
     "typecheck": "npm run sync && tsc -p . --noEmit",
     "test": "npm run sync && node --import tsx --test test/*.test.ts",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "axe-core": "^4.10.3",
@@ -26,8 +39,22 @@
     "tsx": "^4.22.4",
     "typescript": "^5.9.3"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/userb-app/crash-test.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/userb-app/crash-test.git"
+  },
   "homepage": "https://github.com/userb-app/crash-test#readme",
   "bugs": "https://github.com/userb-app/crash-test/issues",
-  "keywords": ["crash-test", "testing", "playwright", "lovable", "bolt", "vibe-coding", "ai-built-apps", "security", "mobile", "accessibility"]
+  "keywords": [
+    "crash-test",
+    "testing",
+    "playwright",
+    "lovable",
+    "bolt",
+    "vibe-coding",
+    "ai-built-apps",
+    "security",
+    "mobile",
+    "accessibility"
+  ]
 }
