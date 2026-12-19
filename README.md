@@ -1,6 +1,6 @@
 # UserB crash-test
 
-**Crash-test a web app built with AI before your users do.** It opens your app on 12 real phone, tablet and desktop screens, taps every button, menu and search box, checks what anyone can see from outside, and tells you what to fix first, with a prompt you can paste straight into your AI builder (Lovable, Bolt, Replit, Cursor, v0…).
+**Crash-test a web app built with AI before your users do.** It opens your app on 11 real phone, tablet and desktop screens, taps every button, menu and search box, checks what anyone can see from outside, and tells you what to fix first, with a prompt you can paste straight into your AI builder (Lovable, Bolt, Replit, Cursor, v0…).
 
 ```bash
 npx playwright install chromium   # once
@@ -27,7 +27,7 @@ npx @userb/crash-test https://my-app.lovable.app
 
 | | |
 |---|---|
-| **12 screens** | iPhone SE to large desktop, including Galaxy, Pixel and iPads |
+| **11 screens** | iPhone SE to large desktop, including Galaxy, Pixel and iPads |
 | **Every button** | Menus, tabs, dropdowns and the search box are tapped. Flags buttons that do nothing and buttons that break the page |
 | **Pages and links** | Pages that don't load, browser errors, failed data requests (Supabase, Firebase), broken links and images |
 | **Phones** | Content wider than the screen, text covered by other elements, buttons too small for a finger, tiny text |
@@ -56,6 +56,14 @@ crash-test <url> [options]
 ```
 
 Test your local dev server: `npx @userb/crash-test http://localhost:3000 --allow-local`
+
+## From Claude (no install)
+
+UserB is also a connector in the Claude directory: [UserB Crash Lab](https://claude.ai/directory/connectors/userb-crash-lab). Add it in Claude (Settings → Connectors), or use the server URL `https://userb.app/api/mcp` in any MCP client, then ask:
+
+> Crash-test https://my-app.lovable.app and tell me what to fix first.
+
+Claude starts the test (`crash_test`), checks back for the report (`get_report`, about 2–5 minutes) and walks you through each problem with the fix prompt. It runs the same engine as this package, on our servers, so you don't need Node or Chromium.
 
 ## In CI: on every Vercel preview
 
