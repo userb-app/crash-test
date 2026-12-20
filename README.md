@@ -1,5 +1,7 @@
 # UserB crash-test
 
+![UserB crash-test: free, from your terminal, Claude, GitHub or userb.app](https://raw.githubusercontent.com/userb-app/crash-test/main/docs/demo.gif)
+
 **Crash-test a web app built with AI before your users do.** It opens your app on 11 real phone, tablet and desktop screens, taps every button, menu and search box, checks what anyone can see from outside, and tells you what to fix first, with a prompt you can paste straight into your AI builder (Lovable, Bolt, Replit, Cursor, v0…).
 
 ```bash
@@ -76,7 +78,7 @@ jobs:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: userb-app/crash-test@v0.1.0
+      - uses: userb-app/crash-test@v0.1.1
         with:
           url: ${{ github.event.deployment_status.target_url }}
           fail-on: high

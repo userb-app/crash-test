@@ -1,6 +1,6 @@
 {
   "name": "@userb/crash-test",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Crash-test a web app built with AI: 11 real screens, every button tapped, what attackers can see from outside, and a fix prompt for each problem.",
   "license": "AGPL-3.0-only",
   "type": "module",
