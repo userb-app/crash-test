@@ -1,5 +1,5 @@
 name: UserB crash-test
-description: Crash-test a deployed web app on 11 screens, tap every button, check what attackers can see, and get a fix prompt for each problem.
+description: description: Crash-test a deployed web app on 11 screens: tap every button, see what attackers see, get a fix prompt for each problem.
 author: UserB
 branding:
   icon: target
