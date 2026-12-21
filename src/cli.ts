@@ -77,6 +77,8 @@ try {
   else process.stdout.write(md);
   if (values.json) writeFileSync(values.json, JSON.stringify(result, null, 2));
   if (saved) log(`${saved} screenshots saved to ${values.screenshots}\n`);
+  // One short line at the end, only for people at a terminal (not in CI, not with --quiet).
+  if (!process.env.CI) log("\n⭐ Found it useful? A star helps others find it: https://github.com/userb-app/crash-test\n");
   const fail = failOn === "high" ? verdict.high > 0 : failOn === "medium" ? fixes.some((f) => f.severity !== "low") : failOn === "new" ? !!cmp?.fresh.length : false;
   process.exit(fail ? 1 : 0);
 } catch (e) {
